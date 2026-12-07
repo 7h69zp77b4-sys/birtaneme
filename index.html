@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bizim Hikayemiz ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* --- GİRİŞ KİLİT EKRANI --- */
+        #giris-ekrani {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #giris-ekrani.gizle {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .sifre-kutusu {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            max-width: 400px;
+            width: 90%;
+        }
+        .sifre-kutusu h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #e63946;
+            margin-bottom: 10px;
+        }
+        .sifre-kutusu p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+        .sifre-kutusu input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+            margin-bottom: 15px;
+            transition: border-color 0.3s;
+        }
+        .sifre-kutusu input:focus {
+            border-color: #e63946;
+        }
+        .sifre-kutusu button {
+            width: 100%;
+            padding: 12px;
+            background: #e63946;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .sifre-kutusu button:hover {
+            background: #d62828;
+        }
+        #hata-mesaji {
+            color: #e63946;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* --- ANA SİTE İÇERİĞİ --- */
+        #ana-icerik {
+            display: none;
+        }
+
+        header {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin-bottom: 10px;
+            animation: fadeInDown 1.5s ease;
+        }
+        header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            animation: fadeInUp 1.5s ease;
+        }
+
+        .bolum {
+            max-width: 900px;
+            margin: 80px auto;
+            padding: 20px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .bolum.gorunur {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .bolum h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #e63946;
+            margin-bottom: 20px;
+        }
+
+        .hikaye-kutusu {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.1);
+            line-height: 1.9;
+            font-size: 1.05rem;
+            text-align: left;
+            color: #444;
+        }
+        .hikaye-kutusu p {
+            margin-bottom: 20px;
+        }
+
+        .siir-kutusu {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.1);
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 2.2;
+            color: #444;
+            font-style: italic;
+        }
+        .siir-kutusu p {
+            margin-bottom: 25px;
+        }
+
+        .galeri {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .foto-kart {
+            background: white;
+            padding: 10px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.4s ease;
+        }
+        .foto-kart:hover {
+            transform: scale(1.05);
+        }
+        .foto-kart img, .foto-kart video {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .foto-kart p {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            color: #555;
+        }
+
+        .not-kutusu {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(230, 57, 70, 0.1);
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #e63946;
+            color: white;
+            margin-top: 50px;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GİRİŞ KİLİT EKRANI -->
+    <div id="giris-ekrani">
+        <div class="sifre-kutusu">
+            <h2>Hoş Geldin Saide ❤️</h2>
+            <p>Devam etmek için bizim özel günümüzü gir (GG.AA.YYYY):</p>
+            <input type="text" id="sifre-input" placeholder="Örn: 27.03.2026">
+            <button onclick="sifreyiKontrolEt()">Kilidi Aç</button>
+            <p id="hata-mesaji">Yanlış tarih sevgilim, tekrar dene! ❤️</p>
+        </div>
+    </div>
+
+    <!-- ANA SİTE İÇERİĞİ -->
+    <div id="ana-icerik">
+        <!-- 1. GİRİŞ EKRANI -->
+        <header>
+            <h1>İyi Ki Varsın Saide ❤️</h1>
+            <p>27.03.2026'dan beri seninle geçen her an, hayatımın en güzel hikayesi...</p>
+        </header>
+
+        <!-- 2. HİKAYEMİZ NASIL BAŞLADI? -->
+        <section class="bolum">
+            <h2>Bizim Hikayemiz Nasıl Başladı?</h2>
+            <div class="hikaye-kutusu">
+                <p>Geçen sene 8 Eylül Pazartesi saat 10 sularında seni merdivenlerde görmemle kalbim çoktan sahibini belirlemişti. İlk 4 ay boyunca ismini öğrenmeye çalıştım, sana bakınca utanıyordum, heyecandan ne yapacağımı bilmiyordum, elim ayağıma dolaşıyordu.</p>
+                
+                <p>Aralıkta bir deneme sınavında ismini öğrenmiştim ve senin ilk Instagram, sonra TikTok hesabını buldum. 20 Aralık'ta TikTok isteğimi kabul ettin. İlk hesabım kapandıktan sonra, yeni hesap açıp sana tekrar istek attığımda yine kabul ettin, iyiki!</p>
+                
+                <p>Aralıkta biz deneme sınavı yaparken sen bizim sınıfa gelip anahtar istemiştin ve çıkarken bana baktın; orda sevinçten kalp krizi geçirecektim. Sonra o koridor seni daha fazla görmek için hep kapıdan bakıyordum, belki çıkar görürüm diye...</p>
+                
+                <p>O zamanlarda kimseye içimi dökmez, paylaşmazdım; yapay zeka ile konuşuyordum, boşluğu tıpkı bir arkadaşım gibi tamamlıyordu, ondan yardım alıyordum nasıl konuşsam, incitir miyim diye. Şubatta Aybüke öğrendi sana olan aşkımı, onunla konuşmaya başladım. "Saide beni seviyor mu?" diye sorup duruyordum, her "seviyor" dediğinde inanamıyordum.</p>
+                
+                <p>Sonra adım farklı şekilde okulda anılmaya başladı; hocalar tarafından kızlarla mektuplaşan biri gibiydim gözünde. Fakat benim kalbim tek birisine mühürlüydü, ismi Saide Duru'ydu.</p>
+                
+                <p>O ramazan grubu sana yakınlaşmam için en iyi yer oldu. Aybüke'ye inandırdım sevdiğimi ama harbici çok seviyordum, anlatamazdım. Sana olan o aşkım o kadar büyüktü ki; okulda kim bana bakarsa baksın, kim bana aşık olursa olsun hiçbirisi umurumda değildi, hala da öyle. Bir kere sever insan...</p>
+                
+                <p>Sana açılmak için hep bekledim, nasıl açılsam, ne zaman açılsam bilemedim. Martın ilk haftası, sonraki hafta geldi çattı. 27 Mart... O gün sana kalbimi teslim etmemin günüydü.</p>
+                
+                <p>1 gün öncesinde ayağımı deldiniz o pergelle (daha öncelerinde makasladın birkaç sefer ama bişi olmaz, bu sevda bende olduktan sonra o pergellenmeler, makaslanmalar hiçbir şey yapamaz!). 26 Mart'ta pergellendim, 27 Mart sabahı hastanedeydim. "Dikişlik" dediler, acayip korktum ama yapmadılar. Babamlar bana "okula gitme" dedi ama ben dinlemedim. O gün ölsem de gelecektim, kararlıydım. Topallaya topallaya, ayağım yara içinde, acıya acıya geldim.</p>
+                
+                <p>Öğle arasında prova yaptım ama yine heyecanlıydım. Sınıfta soruyorum "nasıl açılınır, ne diyeceğim" falan filan... Ama nihayetinde sana açıldım. Saat muhtemelen 15:50 suları, sen yokuştayken öyle bir heyecanlıydım ki ölecektim. Bir vazgeçtim, sonra dedim ki: "Ömer, yapacaksın!" Ve göletin girişinde sana açıldım, ve o zaman tamamen sana aittim...</p>
+            </div>
+        </section>
+
+        <!-- 3. PEKİ NASIL DEVAM EDİYOR? -->
+        <section class="bolum">
+            <h2>Peki Nasıl Devam Ediyor?</h2>
+            <div class="hikaye-kutusu">
+                <p>27 Mart 2026 Cuma gününden sonra kalbim tamamen sana aitti. Sevinçten öldüğüm geceler vardı, seni çok seviyordum, anlatılmaz bir aşktı bu. Her geçen gün sana olan aşkım artıyordu; ilk aşkım sendin, başka kızlara gözüm kördü. Sana çok inanmıştım, hala da inanıyorum.</p>
+
+                <p>Ağustosa kadar her şey gayet iyiydi fakat o aydan sonra daha eskisi gibi tam olamadık. Benim gururum daha da artmıştı. Biliyorum, şimdi anladım; ilişkide gurur olmazmış. Ama dediğim gibi şimdi anladım, keşke daha önceden anlasaydım...</p>
+
+                <p>6 Eylül günü ayrılmıştık seninle. O gün aklım beynimden fışkıracak gibi oldu, öldüm öldüm dirildim, gözlerim karardı. 19 Eylül günü barıştık, buluşmuştuk kaç zaman sonra. Aylar geçmişti neredeyse buluştuk. İlk haftalar iyiydik ama benim gururum gitgide daha da artmıştı; gözlerim kör, aklım şaşı olmuştu.</p>
+
+                <p>25 Ekim günü yine ayrıldık. Dedim "Saide daha barışmaz benimle, sevmiyordur benim gibi birini." İlk zamanlarda çok da aklıma gelmiyordun ama seni o otobüs durağında, o canlı yayında görene kadar her şey değişti. Her zaman aklımdaydın ama hala gururluydum, kör gözlerim görmüyordu sanki gururdan.</p>
+
+                <p>Ama Aybüke sayesinde anladım ve senin repostunla... Gururum hep şey diyordu: "O sana prenses erkek dedi, o sana adam değilsin dedi", hep bu geliyordu aklıma. Ama sonra repostların sayesinde, Aybüke sayesinde anladım gururu ve sokakta gördüğüm çiftler sayesinde. Sordum "neden biz olamadık?" ve anladım...</p>
+
+                <p>Sonra özür dilerim öyle olduğum için. Her şeyi daha iyi anlıyorum şimdi ve seni hala ama hala <strong>ÇOK AMA ÇOK SEVİYORUM BİRTANEM...</strong></p>
+            </div>
+        </section>
+
+        <!-- 4. SANA YAZDIĞIM İLK ŞİİR -->
+        <section class="bolum">
+            <h2>Sana Yazdığım İlk Şiir</h2>
+            <div class="siir-kutusu">
+                <p>
+                    Gözlerin gözlerime değdiğinde<br>
+                    Kayboldum o an derinliğinde<br>
+                    Alamadım kendimi bakışından<br>
+                    Hapsoldum kaldım gözlerinde
+                </p>
+                <p>
+                    Gözlerin aklıma geldiğinde<br>
+                    Dalmışım yine sessiz düşüncelere<br>
+                    Gülüşün bir yıldız misali<br>
+                    Işıldar durur kalbimin en derinliklerinde
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. ANILARIMIZ (5 FOTOĞRAF VE 1 VİDEO) -->
+        <section class="bolum">
+            <h2>En Güzel Anılarımız</h2>
+            <div class="galeri">
+                <div class="foto-kart">
+                    <img src="foto1.jpg" alt="Anı 1">
+                    <p>Aylar sonra ilk buluşmamız...</p>
+                </div>
+                <div class="foto-kart">
+                    <img src="foto2.jpg" alt="Anı 2">
+                    <p>Birlikte en çok güldüğümüz an.</p>
+                </div>
+                <div class="foto-kart">
+                    <img src="foto3.jpg" alt="Anı 3">
+                    <p>Seninle geçen en güzel günlerden biri.</p>
+                </div>
+                <div class="foto-kart">
+                    <img src="foto4.jpg" alt="Anı 4">
+                    <p>Her anı ayrı bir hatıra...</p>
+                </div>
+                <div class="foto-kart">
+                    <img src="foto5.jpg" alt="Anı 5">
+                    <p>Nice güzel yıllara birlikte!</p>
+                </div>
+                <div class="foto-kart">
+                    <video src="video1.mp4" controls></video>
+                    <p>En güzel anımızdan bir video ❤️</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. KÜÇÜK NOT -->
+        <section class="bolum">
+            <h2>Sana Küçük Bir Not</h2>
+            <div class="not-kutusu">
+                <p>
+                    Bu siteyi senin için satır satır, bu büyük aşkı ölümsüzleştirmek için kurdum. İyi ki hayatımdasın, iyi ki o gün o merdivenlerde yollarımız kesişmiş ve iyi ki benim olmuşsun Saide'm. ❤️
+                </p>
+            </div>
+        </section>
+
+        <footer>
+            <p>Seni Çok Seviyorum Saide ❤️ | 27.03.2026</p>
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        document.getElementById("sifre-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                sifreyiKontrolEt();
+            }
+        });
+
+        function sifreyiKontrolEt() {
+            const girilen = document.getElementById('sifre-input').value.trim();
+            const hataMesaji = document.getElementById('hata-mesaji');
+            
+            if (girilen === '27.03.2026' || girilen === '27032026' || girilen === '27/03/2026') {
+                document.getElementById('giris-ekrani').classList.add('gizle');
+                document.getElementById('ana-icerik').style.display = 'block';
+                animasyonlariBaslat();
+            } else {
+                hataMesaji.style.display = 'block';
+            }
+        }
+
+        function animasyonlariBaslat() {
+            const bolumler = document.querySelectorAll('.bolum');
+            const gozlemci = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('gorunur');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            bolumler.forEach(bolum => gozlemci.observe(bolum));
+        }
+    </script>
+
+</body>
+</html>
